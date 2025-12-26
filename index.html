@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Penentuan Jurusan - Fuzzy Tsukamoto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Sistem Pendukung Keputusan</h1>
+            <p>Penentuan Jurusan Kuliah dengan Metode Fuzzy Tsukamoto</p>
+        </header>
+
+        <div class="main-content">
+            <!-- INPUT SECTION -->
+            <section class="card input-section">
+                <h2>📝 Input Data Siswa</h2>
+                
+                <div class="input-group">
+                    <label for="kepribadian">
+                        <span class="label-text">Kepribadian</span>
+                        <span class="label-range">(2-8)</span>
+                    </label>
+                    <div class="input-control">
+                        <input type="number" id="kepribadian" min="2" max="8" step="0.1" value="5">
+                        <input type="range" id="kepribadian-slider" min="2" max="8" step="0.1" value="5">
+                    </div>
+                    <small>Tidak Aktif ← → Aktif</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="bakat">
+                        <span class="label-text">Bakat</span>
+                        <span class="label-range">(20-100)</span>
+                    </label>
+                    <div class="input-control">
+                        <input type="number" id="bakat" min="20" max="100" step="1" value="70">
+                        <input type="range" id="bakat-slider" min="20" max="100" step="1" value="70">
+                    </div>
+                    <small>Rendah ← Sedang → Tinggi</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="logika">
+                        <span class="label-text">Logika</span>
+                        <span class="label-range">(10-100)</span>
+                    </label>
+                    <div class="input-control">
+                        <input type="number" id="logika" min="10" max="100" step="1" value="75">
+                        <input type="range" id="logika-slider" min="10" max="100" step="1" value="75">
+                    </div>
+                    <small>Lemah ← Sedang → Kuat</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="jurusan">
+                        <span class="label-text">Jurusan yang Ingin Dianalisis</span>
+                    </label>
+                    <select id="jurusan">
+                        <option value="informatika">💻 Teknik Informatika</option>
+                        <option value="pendidikan">📚 Ilmu Pendidikan</option>
+                        <option value="hukum">⚖️ Hukum</option>
+                        <option value="pjok">⚽ PJOK</option>
+                    </select>
+                </div>
+
+                <button id="proses-btn" class="btn-primary">
+                    🔍 Proses Fuzzy Tsukamoto
+                </button>
+            </section>
+
+            <!-- RESULTS SECTION -->
+            <section class="card results-section" id="results-section" style="display: none;">
+                <h2>📊 Hasil Analisis</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <div class="score-value" id="score-value">0</div>
+                        <div class="score-max">/100</div>
+                    </div>
+                    <div class="score-label">Skor Kesesuaian</div>
+                    <div class="score-category" id="score-category">-</div>
+                </div>
+
+                <div class="recommendation" id="recommendation">
+                    <h3>💡 Rekomendasi</h3>
+                    <p id="recommendation-text">-</p>
+                </div>
+
+                <!-- Detail Perhitungan -->
+                <details class="calculation-details">
+                    <summary>📋 Lihat Detail Perhitungan</summary>
+                    <div class="details-content" id="details-content">
+                        <!-- Will be filled by JavaScript -->
+                    </div>
+                </details>
+            </section>
+        </div>
+
+        <footer>
+            <p>Sistem Pendukung Keputusan - Fuzzy Tsukamoto Method</p>
+        </footer>
+    </div>
+
+    <script src="fuzzy-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
